@@ -7,7 +7,6 @@ export type Block =
   | { steps: string[] }
   | { note: string }
   | { map: true }
-  | { video: string; title: string } // a YouTube Short
   | { table: [string, string][] };
 
 export type Topic = {
@@ -273,7 +272,6 @@ export const TOPICS: Topic[] = [
     sections: [
       ["The main areas", { table: [["North: Malqa, Aqiq, Hittin, Yasmin, Sahafah, Narjis", "Newer buildings and modern villas, popular with expats"], ["Centre: Olaya, Sulaymaniyah, Murooj, Nakheel", "Offices, malls and hospitals"], ["West: Diriyah and the Diplomatic Quarter", "Greener, quieter and more expensive"], ["East: Qurtubah, Munisiyah", "Good value, newer apartments, close to the airport"]] }],
       ["Learn eight roads and the city makes sense", { map: true }, { list: ["North to south: King Khalid Road in the west, King Fahd Road through the centre, and the Eastern Ring Road in the east.", "East to west, from the top: King Salman Road, Anas Ibn Malik Road, the Northern Ring Road, King Abdullah Road and Makkah Road."] }],
-      ["Watch: Riyadh explained", { video: "bv1HBhaF3qM", title: "Riyadh Explained (8 Roads You Need to Know)" }],
       ["How to choose", { steps: ["Find the main road nearest your office.", "Shortlist areas along that road.", "Test the drive at 7am and again at 1pm, when schools finish.", "Visit in the evening to check noise and parking.", "If you have children, check the school run before anything else."] }],
     ],
     related: ["compound-or-not", "getting-around-riyadh", "international-schools-riyadh"],
@@ -289,7 +287,6 @@ export const TOPICS: Topic[] = [
     sections: [
       ["Compounds: the good and the bad", { list: ["Gated, with pools, gyms and social events", "The easiest landing for a first move abroad", "Expensive, with less space for the money", "Often have waiting lists", "Can feel like a bubble"] }],
       ["Outside compounds: the good and the bad", { list: ["More space for your budget", "Local shops, cafés and routines on your doorstep", "More privacy and independence", "No built-in community, and you arrange everything yourself", "You’ll depend on a car"] }],
-      ["Watch: compound or not?", { video: "pIBfc2oCN6M", title: "Should You Live in a Compound in Riyadh? (Honest Pros & Cons)" }],
     ],
     related: ["riyadh-neighbourhoods", "renting-in-riyadh", "making-friends-in-riyadh"],
   },
@@ -525,6 +522,23 @@ export const TOPICS: Topic[] = [
       ["What newcomers don’t expect", { list: ["Homes can feel cold in winter, because many are poorly insulated.", "Dust gets everywhere. Clean AC filters and seal window gaps.", "Summer electricity bills can double."] }],
     ],
     related: ["home-utilities", "cost-of-living-riyadh"],
+  },
+  {
+    slug: "premium-residency",
+    group: "Work, family and settling in",
+    name: "Premium Residency",
+    question: "Which Saudi Premium Residency can you get?",
+    description: "The Saudi Premium Residency options explained: Special Talent, Gifted, investor, entrepreneur, real estate and fee-based routes.",
+    answer:
+      "It depends on your salary, assets or achievements. Most employed professionals look at Special Talent, which needs SAR 14,000 to 80,000 a month depending on the track. Others qualify by investing, founding a startup, owning property or paying a fee. All of them let you live here without an employer sponsoring you.",
+    sections: [
+      ["The routes", { table: [["Special Talent", "For researchers, healthcare and scientific professionals, and executives"], ["Gifted", "For exceptional people in sport, culture and the arts"], ["Investor", "SAR 7 million investment, an investment licence and 10 jobs within two years"], ["Entrepreneur", "From SAR 400,000 in startup funding and a 20% stake. A second track needs SAR 15 million, a 10% stake and 20 jobs."], ["Real estate owner", "A home worth at least SAR 4 million, with no mortgage"], ["Limited duration", "SAR 100,000 a year"], ["Unlimited duration", "One payment of SAR 800,000"]] }],
+      ["Special Talent salary levels", { table: [["Researchers", "SAR 14,000 a month"], ["Healthcare and scientific professionals", "SAR 35,000 a month"], ["Executives", "SAR 80,000 a month"]] }, "Salary alone isn’t enough. You also need a Saudi employment contract, and depending on the track, things like a minimum points score, published research or a recommendation from your employer."],
+      ["Work visa or Premium Residency?", "With a normal Iqama, your employer sponsors you, so your residency is tied to your job. With Premium Residency, you sponsor yourself. Many people arrive on a work visa and apply later, once they have the salary and track record."],
+      ["Before you apply", { steps: ["Check the current requirements on the official portal.", "Work out which one route you clearly meet.", "Gather contracts, salary proof, qualifications and medical insurance.", "Apply through the portal yourself or use a licensed adviser."] }, { note: "Fees and conditions change. Never pay anyone who guarantees approval." }],
+    ],
+    sources: [["Premium Residency Center: Special Talent", "https://pr.gov.sa/pr?id=pr_product_details_apply_special_talent"], ["Sovereign Group: overview of the routes", "https://www.sovereigngroup.com/news/saudi-arabias-premium-residency-programmes/"]],
+    related: ["saudi-work-visa-process", "saudi-salary-package", "residency-admin"],
   },
   {
     slug: "residency-admin",

@@ -5,6 +5,8 @@ import { SITE_URL } from "@/lib/site";
 import { type Block, TOPICS, UPDATED, getTopic } from "../content";
 import { GuideFooter } from "../parts";
 import RiyadhMap from "../RiyadhMap";
+import VideoCard from "../VideoCard";
+import { videoJsonLd, videosFor } from "../videos";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -30,14 +32,6 @@ function Content({ block }: { block: Block }) {
   if ("steps" in block)
     return <ol className="list-decimal pl-6 space-y-2 marker:font-semibold marker:text-blue-600">{block.steps.map((x) => <li key={x}>{x}</li>)}</ol>;
   if ("map" in block) return <RiyadhMap />;
-  if ("video" in block)
-    return (
-      <iframe
-        src={`https://www.youtube-nocookie.com/embed/${block.video}`} title={block.title} loading="lazy" allowFullScreen
-        allow="encrypted-media; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin"
-        className="w-full max-w-xs aspect-[9/16] rounded-xl bg-gray-100 dark:bg-gray-800"
-      />
-    );
   if ("note" in block)
     return <p className="rounded-xl bg-amber-50 dark:bg-amber-900/20 px-5 py-4 text-gray-800 dark:text-gray-200">{block.note}</p>;
   return (
@@ -57,6 +51,7 @@ export default async function TopicPage({ params }: Props) {
   if (!topic) notFound();
   const i = TOPICS.indexOf(topic);
   const updated = topic.updated ?? UPDATED;
+  const videos = videosFor(topic.slug);
   const url = `${SITE_URL}/saudi/guide/${topic.slug}`;
   const jsonLd = {
     "@context": "https://schema.org",
@@ -77,6 +72,7 @@ export default async function TopicPage({ params }: Props) {
           { "@type": "ListItem", position: 3, name: topic.name, item: url },
         ],
       },
+      ...videos.map(videoJsonLd),
     ],
   };
 
@@ -101,6 +97,14 @@ export default async function TopicPage({ params }: Props) {
             {blocks.map((block, n) => <Content key={n} block={block} />)}
           </section>
         ))}
+
+        {videos.length > 0 && (
+          <section className="mt-10">
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">{videos.length > 1 ? "Watch my videos on this" : "Watch my video on this"}</h2>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-6">{videos.map((v) => <VideoCard key={v.id} video={v} />)}</div>
+            <p className="mt-4 text-base"><Link href="/saudi/videos" className="text-blue-600 dark:text-blue-400 hover:underline">See all videos</Link></p>
+          </section>
+        )}
 
         {topic.sources && (
           <section className="mt-10">

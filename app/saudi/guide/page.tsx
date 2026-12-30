@@ -23,6 +23,7 @@ export default function GuidePage() {
           My wife and I moved from the UK to Riyadh and found the information scattered everywhere. This is the guide we wanted: what to do, in
           what order, and what we wish we’d known. It’s free, and you can start anywhere.
         </p>
+        <p className="mt-4">Prefer to watch? <Link href="/saudi/videos" className="text-blue-600 dark:text-blue-400 underline">See all my videos</Link>.</p>
         {GROUPS.map((group) => (
           <section key={group} className="mt-12">
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">{group}</h2>

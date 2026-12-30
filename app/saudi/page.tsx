@@ -153,9 +153,13 @@ export default function Saudi() {
             considering the move.
           </p>
 
-          <a href="https://youtube.com/@hanzinsaudi" target="_blank" rel="noopener noreferrer" className="inline-block bg-blue-600 text-white px-8 py-4 rounded-full hover:bg-blue-700 transition-all font-medium shadow-sm hover:shadow-md">
-            Watch on YouTube
-          </a>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+            <Link href="/saudi/videos" className="inline-block bg-blue-600 text-white px-8 py-4 rounded-full hover:bg-blue-700 transition-all font-medium shadow-sm hover:shadow-md">
+              Watch all my videos
+            </Link>
+            <a href="https://www.youtube.com/@hanzinsaudi" target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 underline font-medium">YouTube</a>
+            <a href="https://www.tiktok.com/@hanzinsaudi" target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 underline font-medium">TikTok</a>
+          </div>
         </section>
 
         <section className="py-16 border-t border-gray-100 dark:border-gray-800">
