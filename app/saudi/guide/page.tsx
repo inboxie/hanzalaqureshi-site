@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GROUPS, TOPICS } from "./content";
-import { GuideFooter, TravelNotice } from "./parts";
+import { GuideFooter } from "./parts";
 
 const title = "Moving to Saudi Arabia: a free relocation guide";
 const description = "A free, practical guide to moving to Riyadh for work: visas, Iqama, Absher, banking, renting, costs, schools and safety.";
@@ -23,7 +23,6 @@ export default function GuidePage() {
           My wife and I moved from the UK to Riyadh and found the information scattered everywhere. This is the guide we wanted: what to do, in
           what order, and what we wish we’d known. It’s free, and you can start anywhere.
         </p>
-        <TravelNotice />
         {GROUPS.map((group) => (
           <section key={group} className="mt-12">
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">{group}</h2>

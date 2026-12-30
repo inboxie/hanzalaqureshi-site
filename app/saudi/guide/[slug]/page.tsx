@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SITE_URL } from "@/lib/site";
 import { type Block, TOPICS, UPDATED, getTopic } from "../content";
-import { GuideFooter, TravelNotice } from "../parts";
+import { GuideFooter } from "../parts";
+import RiyadhMap from "../RiyadhMap";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -28,6 +29,15 @@ function Content({ block }: { block: Block }) {
     return <ul className="list-disc pl-6 space-y-2 marker:text-blue-600">{block.list.map((x) => <li key={x}>{x}</li>)}</ul>;
   if ("steps" in block)
     return <ol className="list-decimal pl-6 space-y-2 marker:font-semibold marker:text-blue-600">{block.steps.map((x) => <li key={x}>{x}</li>)}</ol>;
+  if ("map" in block) return <RiyadhMap />;
+  if ("video" in block)
+    return (
+      <iframe
+        src={`https://www.youtube-nocookie.com/embed/${block.video}`} title={block.title} loading="lazy" allowFullScreen
+        allow="encrypted-media; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin"
+        className="w-full max-w-xs aspect-[9/16] rounded-xl bg-gray-100 dark:bg-gray-800"
+      />
+    );
   if ("note" in block)
     return <p className="rounded-xl bg-amber-50 dark:bg-amber-900/20 px-5 py-4 text-gray-800 dark:text-gray-200">{block.note}</p>;
   return (
@@ -84,7 +94,6 @@ export default async function TopicPage({ params }: Props) {
           By <Link href="/about" className="underline hover:text-blue-600">Hanzala Qureshi</Link>, who moved from the UK to Riyadh. Last updated{" "}
           <time dateTime={updated}>{new Date(updated).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time>.
         </p>
-        {topic.slug !== "is-riyadh-safe" && <TravelNotice />}
 
         {topic.sections.map(([heading, ...blocks]) => (
           <section key={heading} className="mt-10 space-y-4">

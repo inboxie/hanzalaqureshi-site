@@ -6,6 +6,8 @@ export type Block =
   | { list: string[] }
   | { steps: string[] }
   | { note: string }
+  | { map: true }
+  | { video: string; title: string } // a YouTube Short
   | { table: [string, string][] };
 
 export type Topic = {
@@ -270,7 +272,8 @@ export const TOPICS: Topic[] = [
       "Start with your commute, not the name of the area. Many newer expats choose the north, such as Malqa, Hittin, Yasmin or Sahafah. The Diplomatic Quarter is greener and quieter, and the east, such as Qurtubah and Munisiyah, often gives you more space for your money.",
     sections: [
       ["The main areas", { table: [["North: Malqa, Aqiq, Hittin, Yasmin, Sahafah, Narjis", "Newer buildings and modern villas, popular with expats"], ["Centre: Olaya, Sulaymaniyah, Murooj, Nakheel", "Offices, malls and hospitals"], ["West: Diriyah and the Diplomatic Quarter", "Greener, quieter and more expensive"], ["East: Qurtubah, Munisiyah", "Good value, newer apartments, close to the airport"]] }],
-      ["Learn eight roads and the city makes sense", { list: ["North to south: King Khalid Road in the west, King Fahd Road through the centre, and the Eastern Ring Road in the east.", "East to west, from the top: King Salman Road, Anas Ibn Malik Road, the Northern Ring Road, King Abdullah Road and Makkah Road."] }],
+      ["Learn eight roads and the city makes sense", { map: true }, { list: ["North to south: King Khalid Road in the west, King Fahd Road through the centre, and the Eastern Ring Road in the east.", "East to west, from the top: King Salman Road, Anas Ibn Malik Road, the Northern Ring Road, King Abdullah Road and Makkah Road."] }],
+      ["Watch: Riyadh explained", { video: "bv1HBhaF3qM", title: "Riyadh Explained (8 Roads You Need to Know)" }],
       ["How to choose", { steps: ["Find the main road nearest your office.", "Shortlist areas along that road.", "Test the drive at 7am and again at 1pm, when schools finish.", "Visit in the evening to check noise and parking.", "If you have children, check the school run before anything else."] }],
     ],
     related: ["compound-or-not", "getting-around-riyadh", "international-schools-riyadh"],
@@ -286,6 +289,7 @@ export const TOPICS: Topic[] = [
     sections: [
       ["Compounds: the good and the bad", { list: ["Gated, with pools, gyms and social events", "The easiest landing for a first move abroad", "Expensive, with less space for the money", "Often have waiting lists", "Can feel like a bubble"] }],
       ["Outside compounds: the good and the bad", { list: ["More space for your budget", "Local shops, cafés and routines on your doorstep", "More privacy and independence", "No built-in community, and you arrange everything yourself", "You’ll depend on a car"] }],
+      ["Watch: compound or not?", { video: "pIBfc2oCN6M", title: "Should You Live in a Compound in Riyadh? (Honest Pros & Cons)" }],
     ],
     related: ["riyadh-neighbourhoods", "renting-in-riyadh", "making-friends-in-riyadh"],
   },

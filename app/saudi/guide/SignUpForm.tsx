@@ -4,30 +4,30 @@ import Link from "next/link";
 import { useState } from "react";
 import { supabase } from "@/lib/supabase";
 
-export default function UpdatesForm({ page }: { page: string }) {
+export default function SignUpForm({ page }: { page: string }) {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "saving" | "saved" | "failed">("idle");
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
     setStatus("saving");
-    // Same table as the quiz. "guide_updates" marks people who only asked for updates.
-    const { error } = await supabase.from("saudi_quiz_leads").insert([{ email: email.trim(), outcome: "guide_updates", answers: { page } }]);
+    // Same table as the quiz. "guide_signup" marks people who signed up from the guide.
+    const { error } = await supabase.from("saudi_quiz_leads").insert([{ email: email.trim(), outcome: "guide_signup", answers: { page } }]);
     if (error) console.error("Could not save guide sign-up:", error);
     setStatus(error ? "failed" : "saved");
   }
 
   return (
     <div className="rounded-2xl bg-gray-50 dark:bg-gray-800 p-6">
-      <h2 className="text-xl font-bold text-gray-900 dark:text-white">Get guide updates</h2>
+      <h2 className="text-xl font-bold text-gray-900 dark:text-white">Want more of this?</h2>
       {status === "saved" ? (
         <p role="status" className="mt-2 text-base">Thanks, you’re on the list.</p>
       ) : (
         <form onSubmit={save} className="mt-2 text-base">
-          <label htmlFor="updates-email">I’ll email you when important rules or travel advice change.</label>
+          <label htmlFor="signup-email">Sign up with your email.</label>
           <div className="mt-4 flex flex-col sm:flex-row gap-2">
             <input
-              id="updates-email" type="email" required maxLength={254} autoComplete="email" placeholder="you@example.com"
+              id="signup-email" type="email" required maxLength={254} autoComplete="email" placeholder="you@example.com"
               value={email} onChange={(e) => setEmail(e.target.value)}
               className="min-w-0 flex-1 px-4 py-2.5 rounded-full border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-900 dark:text-white"
             />
