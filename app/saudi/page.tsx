@@ -119,6 +119,16 @@ export default function Saudi() {
         </section>
 
         <section className="py-16 border-t border-gray-100 dark:border-gray-800">
+          <h2 className="text-3xl font-bold mb-4 text-gray-900 dark:text-white">Free relocation guide</h2>
+          <p className="text-lg text-gray-600 dark:text-gray-400 max-w-3xl leading-relaxed mb-6">
+            Visas, Iqama, banking, renting, costs and schools, in the order you’ll need them. Written from our own move to Riyadh.
+          </p>
+          <Link href="/saudi/guide" className="inline-block bg-gray-900 dark:bg-white text-white dark:text-gray-900 px-6 py-3 rounded-full font-medium">
+            Read the guide
+          </Link>
+        </section>
+
+        <section className="py-16 border-t border-gray-100 dark:border-gray-800">
           <div className="flex items-start gap-6 mb-8">
             <div className="w-24 h-24 bg-gradient-to-br from-red-50 to-red-100 dark:from-red-900/20 dark:to-red-800/20 rounded-2xl flex items-center justify-center flex-shrink-0">
               <div className="text-5xl">🎥</div>

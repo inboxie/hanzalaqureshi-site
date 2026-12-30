@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navigation from "./components/Navigation";
 import { GoogleAnalytics } from '@next/third-parties/google'
+import { SITE_URL } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,6 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Hanzala Qureshi - Senior Data & AI Professional",
   description: "Product builder, data and AI professional, and expat in Saudi Arabia. Building AI-powered tools and sharing insights on technology and life in Riyadh.",
   keywords: ["Data", "AI", "Machine Learning", "Saudi Arabia", "Product Development", "Inboxie"],

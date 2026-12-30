@@ -724,6 +724,9 @@ export default function SaudiQuiz() {
               Want more insights on relocating to Saudi Arabia?
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
+              <Link href="/saudi/guide" className="text-blue-600 dark:text-blue-400 hover:underline font-medium">
+                Read the free relocation guide →
+              </Link>
               <Link href="/saudi" className="text-blue-600 dark:text-blue-400 hover:underline font-medium">
                 Visit Saudi Page →
               </Link>
