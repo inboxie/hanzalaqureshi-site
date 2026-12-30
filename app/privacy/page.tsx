@@ -21,6 +21,7 @@ export default function Privacy() {
               <li>Email address (when voluntarily provided to receive your personalized report)</li>
               <li>Quiz responses (industry, experience, goals, and other professional information)</li>
               <li>Basic analytics data (page views, quiz completions) via Google Analytics</li>
+              <li>Which link, video or ad brought you to the page where you signed up</li>
             </ul>
           </section>
 
