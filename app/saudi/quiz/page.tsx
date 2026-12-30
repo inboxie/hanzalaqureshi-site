@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { supabase } from "@/lib/supabase";
+import { visitSource } from "@/lib/source";
 
 export default function SaudiQuiz() {
   const [started, setStarted] = useState(false);
@@ -533,7 +534,7 @@ export default function SaudiQuiz() {
           {
             email: email,
             outcome: result,
-            answers: answers
+            answers: { ...answers, ...visitSource() }
           }
         ]);
 

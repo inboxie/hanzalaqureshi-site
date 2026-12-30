@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import { supabase } from "@/lib/supabase";
+import { sendGAEvent } from "@next/third-parties/google";
+import { visitSource } from "@/lib/source";
 
 export default function SignUpForm({ page }: { page: string }) {
   const [email, setEmail] = useState("");
@@ -12,8 +14,9 @@ export default function SignUpForm({ page }: { page: string }) {
     e.preventDefault();
     setStatus("saving");
     // Same table as the quiz. "guide_signup" marks people who signed up from the guide.
-    const { error } = await supabase.from("saudi_quiz_leads").insert([{ email: email.trim(), outcome: "guide_signup", answers: { page } }]);
+    const { error } = await supabase.from("saudi_quiz_leads").insert([{ email: email.trim(), outcome: "guide_signup", answers: { page, ...visitSource() } }]);
     if (error) console.error("Could not save guide sign-up:", error);
+    else sendGAEvent("event", "guide_signup", { page });
     setStatus(error ? "failed" : "saved");
   }
 
