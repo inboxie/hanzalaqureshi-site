@@ -34,7 +34,6 @@ function Content({ block }: { block: Block }) {
     return <ol className="list-decimal pl-6 space-y-2 marker:font-semibold marker:text-blue-600">{block.steps.map((x) => <li key={x}>{x}</li>)}</ol>;
   if ("map" in block) return <RiyadhMap />;
   if ("exitsMap" in block) return <ExitsMap />;
-  if ("text" in block) return <p lang={block.lang} dir={block.lang === "ar" ? "rtl" : undefined}>{block.text}</p>;
   if ("note" in block)
     return <p className="rounded-xl bg-amber-50 dark:bg-amber-900/20 px-5 py-4 text-gray-800 dark:text-gray-200">{block.note}</p>;
   return (
