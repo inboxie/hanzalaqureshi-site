@@ -36,7 +36,7 @@ export const VIDEOS: Video[] = [
   { id: "nfsWrttsVQ4", title: "Saudi Premium Residency: Who Qualifies for the Gifted Residency? (Explained Simply)", date: "2025-11-19", seconds: 75, group: "Residency and visas", topics: ["premium-residency"] },
   { id: "T7gBOGT0qv0", title: "2 Requirements for Investor Residency (7M SAR Route)", date: "2025-11-17", seconds: 60, group: "Residency and visas", topics: ["premium-residency"] },
   // Homes and neighbourhoods
-  { id: "bv1HBhaF3qM", title: "Riyadh Explained (8 Roads You Need to Know)", date: "2025-11-27", seconds: 125, group: "Homes and neighbourhoods", topics: ["riyadh-neighbourhoods"] },
+  { id: "bv1HBhaF3qM", title: "Riyadh Explained (8 Roads You Need to Know)", date: "2025-11-27", seconds: 125, group: "Homes and neighbourhoods", topics: ["riyadh-neighbourhoods", "riyadh-exits"] },
   { id: "WJPFqGlyq0I", title: "Where Expats Actually Live in Riyadh (2025 Guide)", date: "2025-11-23", seconds: 92, group: "Homes and neighbourhoods", topics: ["riyadh-neighbourhoods"] },
   { id: "pIBfc2oCN6M", title: "Should You Live in a Compound in Riyadh? (Honest Pros & Cons)", date: "2025-11-24", seconds: 110, group: "Homes and neighbourhoods", topics: ["compound-or-not"] },
   { id: "2yZ7CgFMTGI", title: "Renting in Riyadh: The 3 Shocks Nobody Warned Me About", date: "2025-12-03", seconds: 60, group: "Homes and neighbourhoods", topics: ["renting-in-riyadh"] },

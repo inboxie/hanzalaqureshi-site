@@ -7,6 +7,8 @@ export type Block =
   | { steps: string[] }
   | { note: string }
   | { map: true }
+  | { exitsMap: true }
+  | { text: string; lang: string } // a paragraph in another language
   | { table: [string, string][] };
 
 export type Topic = {
@@ -274,7 +276,7 @@ export const TOPICS: Topic[] = [
       ["Learn eight roads and the city makes sense", { map: true }, { list: ["North to south: King Khalid Road in the west, King Fahd Road through the centre, and the Eastern Ring Road in the east.", "East to west, from the top: King Salman Road, Anas Ibn Malik Road, the Northern Ring Road, King Abdullah Road and Makkah Road."] }],
       ["How to choose", { steps: ["Find the main road nearest your office.", "Shortlist areas along that road.", "Test the drive at 7am and again at 1pm, when schools finish.", "Visit in the evening to check noise and parking.", "If you have children, check the school run before anything else."] }],
     ],
-    related: ["compound-or-not", "getting-around-riyadh", "international-schools-riyadh"],
+    related: ["riyadh-exits", "compound-or-not", "getting-around-riyadh", "international-schools-riyadh"],
   },
   {
     slug: "compound-or-not",
@@ -413,7 +415,29 @@ export const TOPICS: Topic[] = [
       ["If you have an accident", { list: ["If anyone is hurt, call 911 in Riyadh.", "For minor crashes with no injuries, report it through the Najm app.", "Take photos before you move the car.", "Speeding fines appear in Absher automatically."] }],
     ],
     sources: [ABSHER],
-    related: ["riyadh-neighbourhoods", "useful-apps", "is-riyadh-safe"],
+    related: ["riyadh-exits", "riyadh-neighbourhoods", "useful-apps", "is-riyadh-safe"],
+  },
+  {
+    slug: "riyadh-exits",
+    group: "Everyday life",
+    name: "Riyadh exits explained",
+    question: "How do Riyadh’s exit numbers work?",
+    description: "A map and list of Riyadh’s 38 ring road exits, the neighbourhoods near each one and how to tell which exit you’re at.",
+    answer:
+      "Riyadh’s ring road has 38 numbered exits. They start at Exit 1 in the north-west and run clockwise: north is 1 to 7, east is 8 to 17, south is 18 to 27 and west is 28 to 38. People use them like addresses, so “I live near Exit 13” means a part of the city, not just a turn-off.",
+    updated: "2026-12-31",
+    sections: [
+      ["Map of all 38 exits", { exitsMap: true }],
+      ["How to find out which exit you’re near", { steps: ["Open Google Maps and get directions from where you are to anywhere across the city.", "Look for the first step that joins the ring road. It usually names the exit.", "On the road, read the overhead signs. The exit number is written as “Exit” or مخرج, followed by the number.", "No signal? Work it out from the side of the city: 1 to 7 north, 8 to 17 east, 18 to 27 south, 28 to 38 west."] }],
+      ["North: exits 1 to 7", { table: [["Exit 1", "King Khalid Road: Hittin (حطين), Al Khuzama (الخزامى)"], ["Exit 2", "Prince Turki bin Abdulaziz Al Awwal Road: An Nakheel (النخيل), Hittin (حطين)"], ["Exit 3", "Takhassusi Road: An Nakheel (النخيل), Al Aqiq (العقيق)"], ["Exit 4", "King Fahd Road: KAFD, Al Muruj (المروج), Al Ghadir (الغدير)"], ["Exit 5", "King Abdulaziz Road: Al Ghadir (الغدير), Al Muruj (المروج), Al Masif (المصيف)"], ["Exit 6", "Abu Bakr As Siddiq Road: At Taawun (التعاون), Al Wadi (الوادي), An Nafal (النفل)"], ["Exit 7", "Othman bin Affan Road: Al Izdihar (الازدهار), Al Wadi (الوادي), Al Falah (الفلاح)"]] }],
+      ["East: exits 8 to 17", { table: [["Exit 8", "Airport Road: Al Izdihar (الازدهار), Al Falah (الفلاح), Ghirnatah (غرناطة)"], ["Exit 9", "Imam Saud bin Abdulaziz Road: Al Mughrizat (المغرزات), Ghirnatah (غرناطة)"], ["Exit 10", "Al Mughrizat (المغرزات), Al Quds (القدس), Al Hamra (الحمراء)"], ["Exit 11", "Al Quds (القدس), King Abdullah district (الملك عبدالله)"], ["Exit 12", "Ar Rawdah (الروضة), King Abdullah district (الملك عبدالله)"], ["Exit 13", "Khurais Road: Ar Rayyan (الريان), Ar Rawdah (الروضة), Ar Rabwah (الربوة)"], ["Exit 14", "Ar Rabwah (الربوة), Ar Rawabi (الروابي)"], ["Exit 15", "Salah ad Din Al Ayyubi Road: As Safa (الصفا), Al Jazirah (الجزيرة), Al Malaz (الملز)"], ["Exit 16", "Al Jazirah (الجزيرة), As Safa (الصفا), Al Faruq (الفاروق)"], ["Exit 17", "Al Jazirah (الجزيرة), Al Faruq (الفاروق)"]] }],
+      ["South: exits 18 to 27", { table: [["Exit 18", "An Nur (النور), Al Faisaliyah (الفيصلية)"], ["Exit 19", "Al Khalidiyah (الخالدية), Al Mansurah (المنصورة)"], ["Exit 20", "Al Mansurah (المنصورة), Manfuhah (منفوحة)"], ["Exit 21", "Manfuhah (منفوحة), Al Masani (المصانع)"], ["Exit 22", "Manfuhah (منفوحة), Al Yamamah (اليمامة)"], ["Exit 23", "Dirab Road: Ad Duraihimiyah (الدريهمية), Al Yamamah (اليمامة)"], ["Exit 24", "Ad Duraihimiyah (الدريهمية), As Suwaidi (السويدي)"], ["Exit 25", "Shubra (شبرا), Namar (نمار)"], ["Exit 26", "Az Zahrah (الزهرة), Al Hazm (الحزم)"], ["Exit 27", "As Suwaidi Al Gharbi (السويدي الغربي), Dhahrat Namar (ظهرة نمار)"]] }],
+      ["West: exits 28 to 38", { table: [["Exit 28", "As Suwaidi Al Gharbi (السويدي الغربي), Al Uraija Al Gharbiyah (العريجاء الغربية)"], ["Exit 29", "Al Uraija Al Gharbiyah (العريجاء الغربية)"], ["Exit 30", "Al Uraija Al Gharbiyah (العريجاء الغربية)"], ["Exit 31", "Al Uraija Al Gharbiyah (العريجاء الغربية)"], ["Exit 32", "Makkah Road: Laban (لبن)"], ["Exit 33", "Dhahrat Laban (ظهرة لبن)"], ["Exit 34", "Laban (لبن)"], ["Exit 35", "Al Mahdiyah (المهدية)"], ["Exit 36", "Prince Mishal bin Abdulaziz Road: Irqah (عرقة)"], ["Exit 37", "Irqah (عرقة)"], ["Exit 38", "Al Khuzama (الخزامى), Diriyah (الدرعية)"]] }, { note: "Areas near an exit often overlap, and signs change with roadworks. Use this to understand the city, and your map app to drive." }],
+      ["Useful words", { table: [["مخرج (makhraj)", "Exit"], ["الدائري (ad-da’iri)", "The ring road"], ["شمال / جنوب (shamal / janub)", "North / South"], ["شرق / غرب (sharq / gharb)", "East / West"], ["Ana qareeb min makhraj…", "I’m near exit…"]] }],
+      ["مخارج الرياض بالأرقام", { text: "في الطريق الدائري بالرياض 38 مخرجًا مرقّمًا. تبدأ من مخرج 1 في الشمال الغربي وتسير باتجاه عقارب الساعة: الشمال من 1 إلى 7، والشرق من 8 إلى 17، والجنوب من 18 إلى 27، والغرب من 28 إلى 38. لمعرفة أقرب مخرج لك، افتح خرائط قوقل واطلب الاتجاهات إلى أي مكان في المدينة، وسيظهر رقم المخرج عند الدخول إلى الدائري.", lang: "ar" }],
+      ["Paano malaman kung anong exit ka sa Riyadh", { text: "May 38 na exit ang ring road ng Riyadh. Nagsisimula ito sa Exit 1 sa hilagang-kanluran at paikot pakanan: 1 hanggang 7 sa hilaga, 8 hanggang 17 sa silangan, 18 hanggang 27 sa timog, at 28 hanggang 38 sa kanluran. Para malaman ang pinakamalapit na exit, buksan ang Google Maps at humingi ng direksyon papunta sa kahit saan sa lungsod. Karaniwang makikita ang numero ng exit kapag papasok ka na sa ring road.", lang: "tl" }],
+    ],
+    related: ["riyadh-neighbourhoods", "getting-around-riyadh", "useful-apps"],
   },
   {
     slug: "useful-apps",

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { SITE_URL } from "@/lib/site";
 import { type Block, TOPICS, UPDATED, getTopic } from "../content";
 import { GuideFooter } from "../parts";
+import ExitsMap from "../ExitsMap";
 import RiyadhMap from "../RiyadhMap";
 import VideoCard from "../VideoCard";
 import { videoJsonLd, videosFor } from "../videos";
@@ -32,6 +33,8 @@ function Content({ block }: { block: Block }) {
   if ("steps" in block)
     return <ol className="list-decimal pl-6 space-y-2 marker:font-semibold marker:text-blue-600">{block.steps.map((x) => <li key={x}>{x}</li>)}</ol>;
   if ("map" in block) return <RiyadhMap />;
+  if ("exitsMap" in block) return <ExitsMap />;
+  if ("text" in block) return <p lang={block.lang} dir={block.lang === "ar" ? "rtl" : undefined}>{block.text}</p>;
   if ("note" in block)
     return <p className="rounded-xl bg-amber-50 dark:bg-amber-900/20 px-5 py-4 text-gray-800 dark:text-gray-200">{block.note}</p>;
   return (
