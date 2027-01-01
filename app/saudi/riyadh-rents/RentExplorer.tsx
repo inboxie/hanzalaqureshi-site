@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CITY, DISTRICTS, type HomeType } from "./data";
+import { CITY, DISTRICTS, NORTH, NORTH_DISTRICTS, type HomeType } from "./data";
 
 const TYPES: [HomeType, string][] = [["apartment", "Apartment"], ["studio", "Studio"], ["floor", "Villa floor"], ["villa", "Villa"]];
 const SHOWN = 20;
@@ -9,6 +9,7 @@ const sar = (n: number) => n.toLocaleString("en-GB");
 
 export default function RentExplorer() {
   const [type, setType] = useState<HomeType>("apartment");
+  const [area, setArea] = useState("north");
   const [budget, setBudget] = useState("");
   const [search, setSearch] = useState("");
   const [order, setOrder] = useState("popular");
@@ -16,8 +17,11 @@ export default function RentExplorer() {
 
   const max = Number(budget.replace(/\D/g, ""));
   const term = search.trim().toLowerCase();
-  const highest = DISTRICTS[type][0][2];
-  const found = DISTRICTS[type].filter(([name, arabic, rent]) => (!max || rent <= max) && (name.toLowerCase().includes(term) || arabic.includes(term)));
+  // A name search covers the whole city, whichever area is chosen.
+  const north = area === "north" && !term;
+  const inArea = DISTRICTS[type].filter(([name]) => !north || NORTH_DISTRICTS.includes(name));
+  const highest = inArea[0][2];
+  const found = inArea.filter(([name, arabic, rent]) => (!max || rent <= max) && (name.toLowerCase().includes(term) || arabic.includes(term)));
   if (order === "popular") found.sort((a, b) => b[3] - a[3]);
   if (order === "low") found.reverse();
   const rows = all ? found : found.slice(0, SHOWN);
@@ -36,7 +40,13 @@ export default function RentExplorer() {
         ))}
       </div>
 
-      <div className="mt-5 grid gap-4 sm:grid-cols-3">
+      <div className="mt-5 grid gap-4 sm:grid-cols-2">
+        <label className="font-medium">Area
+          <select value={area} onChange={(e) => { setArea(e.target.value); setAll(false); }} className={field}>
+            <option value="north">North Riyadh</option>
+            <option value="all">All of Riyadh</option>
+          </select>
+        </label>
         <label className="font-medium">Most you’d pay a year (SAR)
           <input inputMode="numeric" placeholder="e.g. 50,000" value={budget} onChange={(e) => setBudget(e.target.value)} className={field} />
         </label>
@@ -53,7 +63,7 @@ export default function RentExplorer() {
       </div>
 
       <p role="status" className="mt-5 text-sm text-gray-500 dark:text-gray-400">
-        {found.length} {found.length === 1 ? "district" : "districts"}. Riyadh average for this type: SAR {sar(CITY[type].rent)} a year.
+        {found.length} {found.length === 1 ? "district" : "districts"}. Average for {north ? "North Riyadh" : "all of Riyadh"}: SAR {sar((north ? NORTH : CITY)[type].rent)} a year.
       </p>
 
       <ol className="mt-3 divide-y divide-gray-200 dark:divide-gray-700 border-y border-gray-200 dark:border-gray-700">

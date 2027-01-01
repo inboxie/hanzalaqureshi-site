@@ -76,7 +76,7 @@ export default async function Saudi() {
         <section className="py-16 border-t border-gray-100 dark:border-gray-800">
           <h2 className="text-3xl font-bold mb-4 text-gray-900 dark:text-white">Riyadh rents by district</h2>
           <p className="text-lg text-gray-600 dark:text-gray-400 max-w-3xl leading-relaxed mb-6">
-            See the average rent for apartments, studios and villas in each part of Riyadh, from registered contracts.
+            See average rents in North Riyadh and other areas popular with expats, from registered contracts.
           </p>
           <Link href="/saudi/riyadh-rents" className="inline-block bg-gray-900 dark:bg-white text-white dark:text-gray-900 px-6 py-3 rounded-full font-medium">
             Compare rents

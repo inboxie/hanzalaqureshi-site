@@ -391,3 +391,24 @@ export const DISTRICTS: Record<HomeType, District[]> = {
     ["Ad Dar Al Baida", "الدار البيضاء", 35339, 65],
   ],
 };
+
+// The districts north of the Northern Ring Road. Averages are weighted by number of contracts.
+export const NORTH_DISTRICTS = ["Hittin", "Al Malqa", "Al Qairawan", "Al Aqiq", "As Sahafah", "Al Yasmin", "An Narjis", "Al Arid", "Ar Rabi", "An Nada", "Al Ghadir", "An Nafal", "Al Wadi", "Al Falah"];
+export const NORTH: Record<HomeType, { contracts: number; rent: number }> = {
+  "apartment": {
+    "contracts": 22319,
+    "rent": 47866
+  },
+  "studio": {
+    "contracts": 1387,
+    "rent": 30304
+  },
+  "floor": {
+    "contracts": 1957,
+    "rent": 62581
+  },
+  "villa": {
+    "contracts": 1499,
+    "rent": 175292
+  }
+};
