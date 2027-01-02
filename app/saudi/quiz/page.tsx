@@ -568,24 +568,18 @@ export default function SaudiQuiz() {
   if (!started) {
     return (
       <div className="min-h-screen bg-white dark:bg-gray-900">
-        <div className="max-w-5xl mx-auto px-6 py-20">
-          <Link href="/saudi" className="text-blue-600 dark:text-blue-400 hover:underline mb-12 inline-block font-medium">
+        <div className="max-w-5xl mx-auto px-6 pt-6 pb-20 md:pt-20">
+          <Link href="/saudi" className="text-blue-600 dark:text-blue-400 hover:underline mb-6 md:mb-12 inline-block font-medium">
             ← Back to Saudi Page
           </Link>
 
           {/* Hero Section */}
           <div className="text-center mb-20 max-w-4xl mx-auto">
-            <h1 className="text-5xl md:text-6xl font-bold mb-6 text-gray-900 dark:text-white">
-              Saudi Relocation Eligibility Assessment
+            <h1 className="text-3xl md:text-5xl font-bold mb-4 text-balance text-gray-900 dark:text-white">
+              Which Saudi visa or residency route fits you?
             </h1>
-            <p className="text-2xl text-gray-600 dark:text-gray-400 mb-8 font-medium">
-              Identify your most suitable pathway to working or living in Saudi Arabia — in under 3 minutes.
-            </p>
-            
-            <p className="text-lg text-gray-600 dark:text-gray-400 leading-relaxed mb-10">
-              Saudi Arabia is opening its doors to global talent across technology, finance, engineering, healthcare, and high-impact industries. 
-              This short, structured assessment evaluates your professional background, seniority, sector, experience, and goals to identify which relocation pathway aligns most closely with your profile — 
-              including work visas, Special Talent residency, entrepreneurship, investment, and premium residency options.
+            <p className="text-lg md:text-2xl text-balance text-gray-600 dark:text-gray-400 mb-6 md:mb-8 font-medium">
+              Take the free quiz. It takes under 3 minutes.
             </p>
 
             <button
@@ -595,18 +589,24 @@ export default function SaudiQuiz() {
               }}
               className="bg-blue-600 text-white px-10 py-5 rounded-full hover:bg-blue-700 transition-all font-bold text-xl shadow-lg hover:shadow-xl mb-4"
             >
-              Start the Assessment →
+              Start the free quiz →
             </button>
             
-            <p className="text-sm text-gray-500 dark:text-gray-500">
-              No email required until results. Free, private, and based solely on public eligibility criteria.
+            <p className="text-sm text-gray-600 dark:text-gray-400 mb-10">
+              See your result on screen. You only need an email for the full report.
+            </p>
+
+            <p className="text-lg text-gray-600 dark:text-gray-400 leading-relaxed">
+              Answer questions about your job, experience and goals to see which route fits you best,
+              including work visas, Special Talent residency, entrepreneurship, investment and Premium Residency.
+              The quiz is private and based on public eligibility criteria.
             </p>
           </div>
 
           {/* Why Take This Quiz - 3 Cards */}
           <div className="mb-20 max-w-5xl mx-auto">
             <h2 className="text-3xl font-bold mb-10 text-center text-gray-900 dark:text-white">
-              Why Take This Assessment?
+              Why Take This Quiz?
             </h2>
             <div className="grid md:grid-cols-3 gap-8">
               <div className="bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-2xl p-8">
